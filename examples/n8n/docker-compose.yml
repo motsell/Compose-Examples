@@ -37,7 +37,8 @@ services:
       - DB_POSTGRESDB_PASSWORD=${POSTGRES_NON_ROOT_PASSWORD}
       # application settings
       - NODE_ENV=${N8N_NODE_ENV}
-      - GENERIC_TIMEZONE=${N8N_TZ}      
+      - GENERIC_TIMEZONE=${N8N_TZ}
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
       # tls proxy settings
       - N8N_HOST=${N8N_HOST}
       - N8N_PROTOCOL=${N8N_PROTOCOL}
@@ -53,8 +54,6 @@ services:
       - 5678:5678
     expose:
       - 5678
-    links:
-      - n8n-db
     volumes:
       - ${DOCKER_VOLUME_STORAGE:-/mnt/docker-volumes}/n8n/storage:/home/node/.n8n
       - ${DOCKER_VOLUME_STORAGE:-/mnt/docker-volumes}/n8n/files:/files
